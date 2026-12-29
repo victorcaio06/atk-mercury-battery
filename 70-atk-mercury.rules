@@ -1,0 +1,2 @@
+# Libera o dongle do ATK Mercury I para o usuário logado
+SUBSYSTEM=="hidraw", ATTRS{idVendor}=="373b", ATTRS{idProduct}=="107c", TAG+="uaccess"
