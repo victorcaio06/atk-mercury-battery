@@ -1,7 +1,8 @@
 # Bateria do ATK Mercury I
 
 Mostra no Linux a porcentagem da bateria do fone ATK Mercury I conectado pelo
-dongle USB (`373b:107c`). Só precisa do Python 3.
+dongle USB (`373b:107c`), no terminal ou na barra superior.
+O comando de terminal só precisa do Python 3.
 
 ## Instalação
 
@@ -19,6 +20,23 @@ sudo udevadm trigger --subsystem-match=hidraw --action=add
 ./atk_battery.py      # ATK Mercury I: 73%
 ./atk_battery.py -q   # 73
 ```
+
+## Barra superior
+
+Precisa da extensão AppIndicators, que já vem no Ubuntu, e deste pacote:
+
+```sh
+sudo apt install gir1.2-ayatanaappindicator3-0.1
+./atk_battery_indicator.py
+```
+
+Atualiza a cada 5 minutos. Se o fone não responder, mostra `--` e tenta de novo
+a cada 30 segundos; o motivo aparece no menu. Depois de 10 falhas seguidas ele
+para, e só volta a tentar quando você clicar em "Atualizar agora".
+
+Para iniciar junto com a sessão, crie
+`~/.config/autostart/atk-mercury-battery.desktop`, com o caminho completo do
+script em `Exec`. Para desativar, apague esse arquivo.
 
 ## Limitações
 
